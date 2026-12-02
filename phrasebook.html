@@ -1,0 +1,855 @@
+<title>Penny English 生活口說</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one column workbook — header with progress, scrollable tab strip, one panel at a time */
+:root{
+  --bg:#EDF1F5; --surface:#FFFFFF; --ink:#18212C; --muted:#5B6877; --line:#D5DDE6;
+  --accent:#0E7470; --accent-ink:#FFFFFF; --mark:#FFD84A; --good:#1F8A4C; --bad:#C2412D; --soft:#E2ECEB;
+  --display:"Bricolage Grotesque", "Noto Sans TC", system-ui, sans-serif;
+  --body:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161D; --surface:#19222C; --ink:#E7EDF3; --muted:#9AA8B6; --line:#2B3846;
+  --accent:#3FB7AE; --accent-ink:#0B1A19; --mark:#E8C33A; --good:#4CC27F; --bad:#F07A62; --soft:#1D3433; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161D; --surface:#19222C; --ink:#E7EDF3; --muted:#9AA8B6; --line:#2B3846;
+  --accent:#3FB7AE; --accent-ink:#0B1A19; --mark:#E8C33A; --good:#4CC27F; --bad:#F07A62; --soft:#1D3433; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.75rem;letter-spacing:-.01em}
+h2{font-size:1.2rem}
+.en{font-family:var(--display);font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.brand small{display:block;font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+.stats{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
+.stats b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:500}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.panel{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 11px;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+.btn{border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:50%;width:38px;height:38px;display:inline-grid;place-items:center;flex:0 0 auto}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+ul.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+ul.list li{display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list .txt{flex:1;min-width:0}
+ul.list .txt .en{font-size:1.05rem}
+.pill{font-size:.75rem;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.known{background:var(--good);border-color:var(--good);color:var(--surface)}
+.pill.again{background:var(--mark);border-color:var(--mark);color:#3A2E00}
+.pips{display:inline-flex;gap:4px;vertical-align:middle}
+.pips i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.pips i.on{background:var(--accent)}
+
+.stage{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:28px 16px}
+.stage .big{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;line-height:1.15}
+.stage .zh{font-size:1.1rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:6px 10px}
+mark{background:var(--mark);color:#2B2300;border-radius:3px;padding:0 2px}
+.w-ok{color:var(--good);font-weight:700}
+.w-miss{color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
+
+.options{display:grid;grid-template-columns:1fr;gap:8px;width:100%;max-width:520px}
+.options button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px}
+.options button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.options button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:70px}
+.field{display:flex;gap:8px;align-items:flex-end}
+.field > :first-child{flex:1;min-width:0}
+
+.chat{display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow-y:auto;padding:4px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.msg.coach{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.coach .say{margin-top:6px}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.flash{min-height:180px;cursor:pointer}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.banner{font-size:.85rem;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;color:var(--muted)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:600px){.options{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><small>EVERYDAY SPOKEN ENGLISH</small><h1>Penny English 生活口說</h1></div>
+    <div class="stats">
+      <div><b id="st-known">0</b>已會句子</div>
+      <div><b id="st-again">0</b>待加強</div>
+      <div><b id="st-words">0</b>生字</div>
+    </div>
+  </header>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <div id="store-note" class="banner" hidden></div>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="browse" aria-selected="true">句子</button>
+    <button role="tab" data-tab="shadow">跟讀</button>
+    <button role="tab" data-tab="speak">口說</button>
+    <button role="tab" data-tab="quiz">測驗</button>
+    <button role="tab" data-tab="words">生字</button>
+    <button role="tab" data-tab="ask">問問題・加字</button>
+    <button role="tab" data-tab="coach">教練</button>
+  </nav>
+
+  <!-- 句子 -->
+  <section class="panel" id="p-browse">
+    <div class="chips" id="scene-chips-browse"></div>
+    <div class="row">
+      <label class="small muted" for="filter-browse">顯示</label>
+      <select id="filter-browse" style="width:auto">
+        <option value="all">全部</option><option value="new">還沒標記</option>
+        <option value="again">待加強</option><option value="known">已會</option>
+      </select>
+      <span class="small muted" id="browse-count"></span>
+    </div>
+    <ul class="list" id="browse-list"></ul>
+  </section>
+
+  <!-- 跟讀 -->
+  <section class="panel" id="p-shadow" hidden>
+    <div class="chips" id="scene-chips-shadow"></div>
+    <div class="card stage">
+      <div class="small muted" id="sh-pos">按「開始」，每句唸三遍，跟著說</div>
+      <div class="big" id="sh-en">Ready?</div>
+      <div class="zh" id="sh-zh">像原本的影片一樣，一句三次</div>
+      <div class="pips" id="sh-pips"><i></i><i></i><i></i></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="sh-start">開始</button>
+        <button class="btn ghost" id="sh-stop" disabled>停止</button>
+        <label class="small muted">速度
+          <select id="sh-rate" style="width:auto">
+            <option value="0.8">慢</option><option value="1" selected>正常</option><option value="1.15">快</option>
+          </select></label>
+        <label class="small muted"><input type="checkbox" id="sh-hide"> 先藏英文</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口說 -->
+  <section class="panel" id="p-speak" hidden>
+    <div class="chips" id="scene-chips-speak"></div>
+    <div class="card stage">
+      <div class="small muted" id="sp-pos"></div>
+      <div class="zh" id="sp-zh" style="font-size:1.35rem;color:var(--ink)"></div>
+      <div class="big" id="sp-en" hidden></div>
+      <div id="sp-heard" class="small muted">看中文，用英文說出來</div>
+      <div id="sp-result"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="sp-mic">按這裡開始說</button>
+        <button class="btn ghost" id="sp-show">看答案</button>
+        <button class="icon-btn" id="sp-play" title="聽發音" aria-label="聽發音"></button>
+        <button class="btn ghost" id="sp-next">下一句</button>
+      </div>
+      <div id="sp-nomic" class="banner" hidden>這個瀏覽器不能用語音輸入（需要 Chrome 或 Claude 桌面版）。你仍然可以先唸出來，再按「看答案」自己核對。</div>
+    </div>
+  </section>
+
+  <!-- 測驗 -->
+  <section class="panel" id="p-quiz" hidden>
+    <div class="row">
+      <div class="chips">
+        <button class="chip" data-qmode="zh2en" aria-pressed="true">看中文選英文</button>
+        <button class="chip" data-qmode="listen" aria-pressed="false">聽英文選中文</button>
+        <button class="chip" data-qmode="weak" aria-pressed="false">只考待加強</button>
+      </div>
+    </div>
+    <div class="card stage">
+      <div class="small muted" id="qz-score">答對 0 / 0</div>
+      <div class="big" id="qz-q"></div>
+      <button class="icon-btn" id="qz-play" title="再聽一次" aria-label="再聽一次" hidden></button>
+      <div class="options" id="qz-opts"></div>
+      <button class="btn" id="qz-next" hidden>下一題</button>
+    </div>
+  </section>
+
+  <!-- 生字 -->
+  <section class="panel" id="p-words" hidden>
+    <div class="chips">
+      <button class="chip" data-wmode="cards" aria-pressed="true">字卡</button>
+      <button class="chip" data-wmode="spell" aria-pressed="false">拼字練習</button>
+      <button class="chip" data-wmode="list" aria-pressed="false">生字表</button>
+    </div>
+    <div id="w-cards">
+      <div class="card stage flash" id="fc" tabindex="0" role="button" aria-label="翻面">
+        <div class="small muted" id="fc-pos"></div>
+        <div class="big" id="fc-front"></div>
+        <div id="fc-back" hidden>
+          <div class="zh" id="fc-zh"></div>
+          <div class="note" id="fc-ex"></div>
+        </div>
+        <div class="small muted" id="fc-hint">點一下翻面</div>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="btn ghost" id="fc-prev">上一個</button>
+        <button class="icon-btn" id="fc-play" title="聽發音" aria-label="聽發音"></button>
+        <button class="btn ghost" id="fc-again">再練</button>
+        <button class="btn" id="fc-known">記住了</button>
+      </div>
+    </div>
+    <div id="w-spell" hidden>
+      <div class="card stage">
+        <div class="small muted" id="spl-score"></div>
+        <div class="zh" id="spl-zh" style="font-size:1.3rem;color:var(--ink)"></div>
+        <div class="note" id="spl-hint"></div>
+        <div class="field" style="width:100%;max-width:420px">
+          <input type="text" id="spl-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="拼出英文">
+          <button class="btn" id="spl-check">檢查</button>
+        </div>
+        <div id="spl-result"></div>
+        <div class="row" style="justify-content:center">
+          <button class="icon-btn" id="spl-play" title="聽發音" aria-label="聽發音"></button>
+          <button class="btn ghost" id="spl-next">下一個</button>
+        </div>
+      </div>
+    </div>
+    <div id="w-list" hidden>
+      <ul class="list" id="word-list"></ul>
+    </div>
+  </section>
+
+  <!-- 問問題・加字 -->
+  <section class="panel" id="p-ask" hidden>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h2>問任何英文問題</h2>
+      <p class="small muted" style="margin:0">例如：「Bundle up 和 Dress warmly 差在哪？」「我想說『我快遲到了』怎麼講？」</p>
+      <div class="field">
+        <textarea id="ask-q" placeholder="輸入你的問題"></textarea>
+        <button class="btn" id="ask-go">問</button>
+      </div>
+      <div class="answer" id="ask-a" hidden></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <h2>加入生字</h2>
+      <p class="small muted" style="margin:0">輸入英文單字或片語，Claude 會幫你補上中文、詞性和例句，存進你的生字表。</p>
+      <div class="field">
+        <input type="text" id="add-w" placeholder="例如 drowsy、run late" autocomplete="off">
+        <button class="btn" id="add-go">加入</button>
+      </div>
+      <div id="add-preview" class="small"></div>
+    </div>
+  </section>
+
+  <!-- 教練 -->
+  <section class="panel" id="p-coach" hidden>
+    <div class="chips" id="coach-quick">
+      <button class="chip" data-cq="幫我排今天 15 分鐘的練習計畫，根據我的進度。">今日計畫</button>
+      <button class="chip" data-cq="用我待加強的句子，跟我來一段情境對話。你先開始，一次只說一句，等我回答。">情境對話</button>
+      <button class="chip" data-cq="考考我：用中文出 5 題，請我說出對應的英文句子，一題一題來。">考考我</button>
+      <button class="chip" data-cq="我想練造句。給我一個生字，請我用它造句，然後幫我改。">造句練習</button>
+    </div>
+    <div class="card">
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </div>
+    <div class="field">
+      <textarea id="coach-in" placeholder="跟教練說話（中文或英文都可以）"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="icon-btn" id="coach-mic" title="用說的" aria-label="用說的"></button>
+        <button class="btn" id="coach-send">送出</button>
+      </div>
+    </div>
+    <div class="row"><button class="btn ghost small" id="coach-clear">清除對話</button>
+      <label class="small muted"><input type="checkbox" id="coach-voice" checked> 教練的英文句子自動唸出來</label></div>
+  </section>
+
+  <p class="small muted">發音使用 Claude 語音（不支援時改用瀏覽器內建語音）。你的進度和生字只有你自己看得到。</p>
+</div>
+
+<script>
+/* ---------- 內容 ---------- */
+const SCENES = [
+ {id:"out", name:"排隊・飲料", items:[
+  ["What's the line for?","這是在排什麼？",""],
+  ["Are we next?","下一個輪到我們嗎？",""],
+  ["The coke is flat.","可樂沒氣了。","flat 用在飲料＝沒氣"],
+  ["It tastes off.","味道怪怪的（可能壞了）。","off＝不新鮮、變質"]]},
+ {id:"day", name:"日期・天氣", items:[
+  ["What date is today?","今天幾號？","問星期幾用 What day is it?"],
+  ["It's the first.","今天一號。","日期用序數：the first, the second…"],
+  ["It's getting cold.","天氣變冷了。",""],
+  ["Bundle up.","穿暖一點。","bundle up＝包得緊緊的"],
+  ["The sun's out.","出太陽了。",""],
+  ["Time for a walk.","該去散步了。",""],
+  ["It's going to rain.","快下雨了。",""],
+  ["It's drizzling.","在下毛毛雨。",""],
+  ["Put on your coat.","穿上外套。","影片唸 the coat，日常多說 your coat"]]},
+ {id:"morning", name:"早晨・出門", items:[
+  ["Did you sleep well?","睡得好嗎？",""],
+  ["I slept well.","我睡得很好。",""],
+  ["What's the holdup?","怎麼拖這麼久？","holdup＝耽擱"],
+  ["Get dressed.","去換衣服。",""],
+  ["I slept in.","我睡過頭了。","sleep in＝睡晚了"],
+  ["I missed my alarm.","我沒聽到鬧鐘。",""],
+  ["Why are you late?","你怎麼遲到了？",""],
+  ["My car broke down.","我的車拋錨了。",""],
+  ["Shall we go now?","我們現在走嗎？",""],
+  ["I'm all set.","我準備好了。",""]]},
+ {id:"home", name:"待客・告別", items:[
+  ["Come on in.","快進來。",""],
+  ["Please come in.","請進。",""],
+  ["Have a seat.","請坐。",""],
+  ["After you.","你先請。",""],
+  ["Take off your shoes.","把鞋脫掉。",""],
+  ["I'm off.","我走囉。",""],
+  ["I'll walk you out.","我送你出去。",""]]},
+ {id:"safe", name:"電梯・小心", items:[
+  ["The elevator's here.","電梯來了。",""],
+  ["Going up.","要上樓。","下樓說 Going down"],
+  ["Watch your step.","小心腳步。",""],
+  ["It's slippery.","地很滑。",""],
+  ["Watch it.","小心點。","語氣較衝，也有「注意你的態度」的意思"],
+  ["Don't push me.","別推我。",""],
+  ["May I be excused?","我可以先離席嗎？","飯桌或課堂上常用"],
+  ["Go ahead.","請便／去吧。",""]]},
+ {id:"health", name:"身體・生病", items:[
+  ["Take my temperature.","幫我量體溫。",""],
+  ["My fever broke.","我退燒了。","fever broke＝燒退了"],
+  ["My nose tickles.","鼻子好癢。",""],
+  ["I keep sneezing.","我一直打噴嚏。",""],
+  ["You got a tissue?","你有面紙嗎？","口語省略 Have"],
+  ["Here you go.","給你。",""],
+  ["My nose is blocked.","我鼻塞了。","也可說 stuffy nose"],
+  ["Blow your nose.","擤鼻涕。",""],
+  ["It hurts.","好痛。",""],
+  ["Where does it hurt?","哪裡痛？",""],
+  ["I have diarrhea.","我拉肚子。",""],
+  ["I just burped.","我剛打嗝了。","打嗝（飽嗝）＝burp；連續打嗝＝hiccups"],
+  ["Who farted?","誰放屁？",""],
+  ["It stinks.","好臭。",""]]},
+ {id:"kitchen", name:"廚房・吃飯", items:[
+  ["Twist off the cap.","把瓶蓋轉開。",""],
+  ["Don't spill it.","別灑出來。",""],
+  ["It's burnt.","燒焦了。",""],
+  ["Turn off the stove.","把爐子關掉。",""],
+  ["You hungry?","你餓嗎？","口語省略 Are"],
+  ["A little bit.","有一點。",""],
+  ["What's for dinner?","晚餐吃什麼？",""],
+  ["Let's order takeout.","我們叫外賣吧。",""],
+  ["Careful, it's hot.","小心燙。",""],
+  ["Blow on it.","吹一吹。",""],
+  ["Don't be picky.","別挑食。",""],
+  ["Finish your food.","把飯吃完。",""]]},
+ {id:"party", name:"請客・喝酒", items:[
+  ["It's on me.","我請客。",""],
+  ["Let's split it.","我們平分吧。",""],
+  ["I'm tipsy.","我有點微醺。",""],
+  ["Bottoms up!","乾杯！","喝光的那種乾杯；一般敬酒說 Cheers!"]]},
+ {id:"fix", name:"手機・家裡故障", items:[
+  ["My phone's dead.","手機沒電了。",""],
+  ["Charge your phone.","去幫手機充電。",""],
+  ["You're breaking up.","你的聲音斷斷續續。","講電話訊號不好"],
+  ["Come again?","再說一次？",""],
+  ["I got a text.","我收到一則訊息。",""],
+  ["Who is it from?","誰傳的？",""],
+  ["The power's out.","停電了。",""],
+  ["The fuse blew.","保險絲燒斷了。","blow 的過去式是 blew"],
+  ["The faucet is leaking.","水龍頭漏水。",""],
+  ["Call a plumber.","叫水電工來。",""]]},
+ {id:"chores", name:"家事", items:[
+  ["Do the dishes.","去洗碗。",""],
+  ["It's not my turn.","不是輪到我。",""],
+  ["Wring out the towel.","把毛巾擰乾。","wring 的 w 不發音，聽起來像 ring"],
+  ["Hang it up.","把它掛起來。",""]]},
+ {id:"look", name:"身材・外表", items:[
+  ["I'm getting fat.","我變胖了。",""],
+  ["I gotta lose weight.","我得減肥。","gotta＝got to＝have to"],
+  ["Do you work out?","你有在健身嗎？",""],
+  ["Not really.","沒怎麼在練。",""],
+  ["Does it fit?","合身嗎？",""],
+  ["How do I look?","我看起來怎樣？",""],
+  ["Your fly is open.","你褲子拉鍊沒拉。","fly＝褲子前面的拉鍊"],
+  ["Zip it up.","拉上拉鍊。",""],
+  ["I got a haircut.","我剪頭髮了。",""],
+  ["Trim the bangs.","修一下瀏海。",""],
+  ["Pop a pimple.","擠痘痘。",""],
+  ["My pores are big.","我毛孔很大。",""]]},
+ {id:"car", name:"開車", items:[
+  ["Get in the car.","上車。",""],
+  ["Buckle up.","繫好安全帶。",""],
+  ["Hit the brake.","踩剎車。",""],
+  ["Pull over.","靠邊停車。",""]]},
+ {id:"talk", name:"情緒・溝通", items:[
+  ["Chill out.","冷靜點。",""],
+  ["Take a deep breath.","深呼吸。",""],
+  ["Turn up the volume.","把音量調大。",""],
+  ["Keep your voice down.","小聲一點。",""],
+  ["Cut the crap.","少廢話。","很不客氣，只對熟人用"],
+  ["Get to the point.","講重點。",""],
+  ["Who did it?","誰做的？",""],
+  ["Nobody knows.","沒人知道。",""],
+  ["Go for it.","放手去做吧。",""],
+  ["You'll make it.","你一定可以的。",""]]}
+];
+const SENTS = [];
+SCENES.forEach(sc=>sc.items.forEach(([en,zh,note],i)=>SENTS.push({id:sc.id+"-"+i,scene:sc.id,en,zh,note})));
+
+const BASE_WORDS = [
+ ["line","隊伍","n.","What's the line for?"],["flat","（飲料）沒氣的","adj.","The coke is flat."],
+ ["off","（食物）變質的","adj.","It tastes off."],["bundle up","穿暖和","phr.","Bundle up."],
+ ["drizzle","下毛毛雨","v.","It's drizzling."],["holdup","耽擱","n.","What's the holdup?"],
+ ["sleep in","睡過頭","phr.","I slept in."],["alarm","鬧鐘","n.","I missed my alarm."],
+ ["break down","（車）拋錨","phr.","My car broke down."],["elevator","電梯","n.","The elevator's here."],
+ ["excused","被允許離開","adj.","May I be excused?"],["slippery","滑的","adj.","It's slippery."],
+ ["temperature","體溫；溫度","n.","Take my temperature."],["fever","發燒","n.","My fever broke."],
+ ["tickle","發癢","v.","My nose tickles."],["sneeze","打噴嚏","v.","I keep sneezing."],
+ ["tissue","面紙","n.","You got a tissue?"],["blocked","堵住的","adj.","My nose is blocked."],
+ ["diarrhea","腹瀉","n.","I have diarrhea."],["burp","打嗝","v.","I just burped."],
+ ["fart","放屁","v.","Who farted?"],["stink","發臭","v.","It stinks."],
+ ["twist off","轉開","phr.","Twist off the cap."],["spill","灑出","v.","Don't spill it."],
+ ["burnt","燒焦的","adj.","It's burnt."],["stove","爐子","n.","Turn off the stove."],
+ ["takeout","外帶；外賣","n.","Let's order takeout."],["picky","挑剔的","adj.","Don't be picky."],
+ ["split","平分","v.","Let's split it."],["tipsy","微醺的","adj.","I'm tipsy."],
+ ["charge","充電","v.","Charge your phone."],["break up","（通話）斷斷續續","phr.","You're breaking up."],
+ ["text","簡訊；訊息","n.","I got a text."],["fuse","保險絲","n.","The fuse blew."],
+ ["faucet","水龍頭","n.","The faucet is leaking."],["leak","漏","v.","The faucet is leaking."],
+ ["plumber","水電工","n.","Call a plumber."],["wring out","擰乾","phr.","Wring out the towel."],
+ ["lose weight","減肥","phr.","I gotta lose weight."],["work out","健身","phr.","Do you work out?"],
+ ["fit","合身","v.","Does it fit?"],["fly","褲子拉鍊","n.","Your fly is open."],
+ ["haircut","剪頭髮","n.","I got a haircut."],["trim","修剪","v.","Trim the bangs."],
+ ["bangs","瀏海","n.","Trim the bangs."],["pimple","痘痘","n.","Pop a pimple."],
+ ["pores","毛孔","n.","My pores are big."],["buckle up","繫安全帶","phr.","Buckle up."],
+ ["brake","剎車","n.","Hit the brake."],["pull over","靠邊停","phr.","Pull over."],
+ ["volume","音量","n.","Turn up the volume."],["get to the point","講重點","phr.","Get to the point."]
+].map(([w,zh,pos,ex],i)=>({id:"b"+i,word:w,zh,pos,example:ex,exampleZh:"",base:true}));
+
+/* ---------- 小工具 ---------- */
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_MIC='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+["sp-play","qz-play","fc-play","spl-play"].forEach(id=>$(id).innerHTML=ICON_PLAY);
+$("coach-mic").innerHTML=ICON_MIC;
+
+/* ---------- 儲存（雲端 db，退回瀏覽器） ---------- */
+const state = {progress:{s:{},w:{}}, words:[]};
+let db=null, uid=null, userCol=null, saveTimer=null, saving=Promise.resolve();
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+(function loadLocal(){
+  const p=lsGet("pe.progress"); if(p) state.progress={s:p.s||{},w:p.w||{}};
+  const w=lsGet("pe.words"); if(Array.isArray(w)) state.words=w;
+})();
+function saveProgress(){
+  lsSet("pe.progress",state.progress);
+  if(!userCol) return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify(state.progress));
+    saving=saving.then(()=>userCol.doc("progress").set(body)).catch(()=>{});},800);
+}
+async function saveWord(w){
+  state.words.push(w); lsSet("pe.words",state.words); renderAll();
+  if(userCol){try{await userCol.doc(w.id).set(w)}catch(e){}}
+}
+async function deleteWord(id){
+  state.words=state.words.filter(w=>w.id!==id); lsSet("pe.words",state.words); renderAll();
+  if(userCol){try{await userCol.doc(id).delete()}catch(e){}}
+}
+async function initDb(){
+  try{
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!d||!u){note("目前用瀏覽器暫存進度（換裝置不會同步）。");return}
+    uid=await u.id(); db=d; userCol=db.collection("data/users/"+uid);
+    let first=true;
+    const t=setTimeout(()=>{if(first)note("雲端進度載入較慢，先用這台裝置的紀錄。")},10000);
+    userCol.onSnapshot(snap=>{
+      clearTimeout(t);
+      const words=[]; let prog=null;
+      snap.docs.forEach(doc=>{const v=doc.data(); if(!v)return;
+        if(doc.id==="progress") prog=v; else if(doc.id.startsWith("w_")) words.push(v);});
+      if(first){
+        first=false;
+        // 第一次：把瀏覽器裡已有、雲端沒有的資料補上去
+        const ids=new Set(words.map(w=>w.id));
+        state.words.filter(w=>!ids.has(w.id)).forEach(w=>{words.push(w);userCol.doc(w.id).set(w).catch(()=>{})});
+        if(prog){state.progress={s:{...state.progress.s,...(prog.s||{})},w:{...state.progress.w,...(prog.w||{})}}}
+        else if(Object.keys(state.progress.s).length||Object.keys(state.progress.w).length) saveProgress();
+      } else if(prog && !saveTimer){state.progress={s:{...(prog.s||{})},w:{...(prog.w||{})}}}
+      words.sort((a,b)=>(a.added||0)-(b.added||0));
+      state.words=words; lsSet("pe.words",words); lsSet("pe.progress",state.progress);
+      renderAll();
+    },()=>{clearTimeout(t);note("雲端進度暫時讀不到，先用這台裝置的紀錄。")});
+  }catch(e){note("目前用瀏覽器暫存進度（換裝置不會同步）。")}
+}
+function note(t){const n=$("store-note");n.textContent=t;n.hidden=false}
+const markS=(id,v)=>{if(state.progress.s[id]===v)delete state.progress.s[id];else state.progress.s[id]=v;saveProgress();renderAll()};
+const markW=(id,v)=>{state.progress.w[id]=v;saveProgress();renderStats()};
+const allWords=()=>BASE_WORDS.concat(state.words);
+
+/* ---------- 語音 ---------- */
+let tts=null, dict=null, sample=null;
+let speakToken=0;
+async function speak(text,rate=1){
+  const my=++speakToken;
+  if(tts){
+    try{await tts.speak(text,{language:"en",rate});return true}
+    catch(e){ if(e&&e.code==="not_granted"){tts=null} else if(my!==speakToken) return false; else if(e&&(e.code==="viewer_stopped"||e.code==="busy")) return false; }
+  }
+  if(!("speechSynthesis" in window)) return false;
+  return new Promise(res=>{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=rate;
+    const v=speechSynthesis.getVoices().find(v=>/^en(-|_)US/i.test(v.lang)); if(v)u.voice=v;
+    u.onend=()=>res(true); u.onerror=()=>res(false); speechSynthesis.speak(u);
+  });
+}
+function stopSpeak(){speakToken++;try{tts&&tts.stop()}catch(e){} try{speechSynthesis.cancel()}catch(e){}}
+
+/* 聽寫：同時只有一個使用者 */
+let dictOwner=null, dictBuf="", dictPartial="";
+function setupDictation(){
+  if(!dict){ $("sp-mic").hidden=true; $("sp-nomic").hidden=false; $("coach-mic").hidden=true; return }
+  $("sp-mic").hidden=false; $("sp-nomic").hidden=true; $("coach-mic").hidden=false;
+  dict.onPartial(({text})=>{dictPartial=text; dictView()});
+  dict.onFinal(({text})=>{dictBuf=(dictBuf+" "+text).trim(); dictPartial=""; dictView()});
+  dict.onState(({state:s})=>{
+    const on=s==="listening";
+    $("sp-mic").textContent = (on&&dictOwner==="speak")?"說完了":"按這裡開始說";
+    $("coach-mic").style.background = (on&&dictOwner==="coach")?"var(--mark)":"";
+    if(!on && dictOwner){const o=dictOwner; dictOwner=null; if(o==="speak") judgeSpeech(); }
+  });
+}
+function dictView(){
+  const t=(dictBuf+" "+dictPartial).trim();
+  if(dictOwner==="speak") $("sp-heard").textContent = t?("聽到："+t):"聽你說…";
+  if(dictOwner==="coach") $("coach-in").value=t;
+}
+function startDict(owner){
+  if(!dict) return;
+  if(dictOwner){ dict.stop().catch(()=>{}); return }
+  stopSpeak(); dictOwner=owner; dictBuf=""; dictPartial="";
+  dict.start().catch(e=>{dictOwner=null;
+    if(e&&e.code==="not_granted"){dict=null;setupDictation()}
+  });
+  dictView();
+}
+
+/* ---------- 版面切換 ---------- */
+const TABS=["browse","shadow","speak","quiz","words","ask","coach"];
+function showTab(t){
+  if(!TABS.includes(t)) t="browse";
+  TABS.forEach(x=>{$("p-"+x).hidden=x!==t});
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  if(t!=="shadow") stopShadow();
+  if(t==="quiz" && !quiz.cur) nextQuiz();
+  if(t==="speak" && !sp.cur) nextSpeak();
+  if(t==="words") renderWords();
+  if(t==="coach") renderChat();
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  try{history.replaceState(null,"","#"+b.dataset.tab)}catch(err){location.hash=b.dataset.tab}
+  showTab(b.dataset.tab)});
+window.addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
+
+/* 情境選單 */
+const sceneSel={browse:"all",shadow:"all",speak:"all"};
+function renderChips(where){
+  const box=$("scene-chips-"+where);
+  box.innerHTML=[{id:"all",name:"全部"}].concat(SCENES).map(s=>
+    `<button class="chip" data-scene="${s.id}" aria-pressed="${sceneSel[where]===s.id}">${esc(s.name)}</button>`).join("");
+  box.onclick=e=>{const b=e.target.closest("[data-scene]");if(!b)return;sceneSel[where]=b.dataset.scene;renderChips(where);
+    if(where==="browse")renderBrowse(); if(where==="shadow")stopShadow(); if(where==="speak"){sp.cur=null;nextSpeak()}};
+}
+const inScene=w=>SENTS.filter(s=>sceneSel[w]==="all"||s.scene===sceneSel[w]);
+
+/* ---------- 句子 ---------- */
+function renderBrowse(){
+  const f=$("filter-browse").value;
+  const list=inScene("browse").filter(s=>{const m=state.progress.s[s.id];return f==="all"||(f==="new"?!m:m===f)});
+  $("browse-count").textContent=list.length+" 句";
+  $("browse-list").innerHTML=list.length?list.map(s=>{const m=state.progress.s[s.id];return `<li>
+    <button class="icon-btn" data-say="${s.id}" aria-label="播放">${ICON_PLAY}</button>
+    <div class="txt"><div class="en">${esc(s.en)}</div><div class="small muted">${esc(s.zh)}${s.note?` · <span>${esc(s.note)}</span>`:""}</div></div>
+    <button class="pill ${m==="again"?"again":""}" data-mark="again" data-id="${s.id}">待加強</button>
+    <button class="pill ${m==="known"?"known":""}" data-mark="known" data-id="${s.id}">已會</button></li>`}).join("")
+    :`<li class="empty">這個分類沒有符合的句子</li>`;
+}
+$("browse-list").onclick=e=>{
+  const say=e.target.closest("[data-say]"); if(say){const s=SENTS.find(x=>x.id===say.dataset.say);speak(s.en);return}
+  const mk=e.target.closest("[data-mark]"); if(mk) markS(mk.dataset.id,mk.dataset.mark);
+};
+$("filter-browse").onchange=renderBrowse;
+
+/* ---------- 跟讀 ---------- */
+let shRun=0;
+function stopShadow(){shRun++;stopSpeak();$("sh-start").disabled=false;$("sh-stop").disabled=true}
+$("sh-stop").onclick=stopShadow;
+$("sh-start").onclick=async()=>{
+  const run=++shRun; $("sh-start").disabled=true; $("sh-stop").disabled=false;
+  const list=inScene("shadow"); const rate=parseFloat($("sh-rate").value);
+  for(let i=0;i<list.length;i++){
+    const s=list[i]; if(run!==shRun) return;
+    $("sh-pos").textContent=`${i+1} / ${list.length}`;
+    $("sh-zh").textContent=s.zh;
+    const hide=$("sh-hide").checked;
+    for(let k=0;k<3;k++){
+      if(run!==shRun) return;
+      $("sh-en").textContent=(hide&&k===0)?"…":s.en;
+      [...$("sh-pips").children].forEach((p,j)=>p.classList.toggle("on",j<=k));
+      const t0=Date.now(); await speak(s.en,rate); if(run!==shRun) return;
+      const dur=Math.max(900,Date.now()-t0);
+      await sleep(Math.max(1400,dur*1.2)/rate); // 留時間跟著說
+    }
+  }
+  if(run===shRun){$("sh-en").textContent="Nice work!";$("sh-zh").textContent="這一組跟讀完了";stopShadow()}
+};
+
+/* ---------- 口說 ---------- */
+const sp={cur:null,order:[],i:0};
+function nextSpeak(){
+  if(!sp.order.length||sp.i>=sp.order.length||sp.scene!==sceneSel.speak){
+    const pool=inScene("speak"); const weak=pool.filter(s=>state.progress.s[s.id]!=="known");
+    sp.order=shuffle(weak.length?weak:pool); sp.i=0; sp.scene=sceneSel.speak;
+  }
+  sp.cur=sp.order[sp.i++];
+  $("sp-pos").textContent=`${sp.i} / ${sp.order.length}`;
+  $("sp-zh").textContent=sp.cur.zh; $("sp-en").hidden=true; $("sp-en").textContent=sp.cur.en;
+  $("sp-heard").textContent=dict?"看中文，用英文說出來":"看中文，先唸出來再看答案"; $("sp-result").innerHTML="";
+}
+const norm=t=>t.toLowerCase().replace(/[’‘]/g,"'")
+  .replace(/\b(it|that|what|who|there|he|she)'s\b/g,"$1 is").replace(/\bi'm\b/g,"i am").replace(/\b(you|we|they)'re\b/g,"$1 are")
+  .replace(/\b(\w+)'ll\b/g,"$1 will").replace(/\bdon't\b/g,"do not").replace(/\bgotta\b/g,"got to")
+  .replace(/\b(sun|elevator|phone|power)'s\b/g,"$1 is").replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+function judgeSpeech(){
+  const heard=(dictBuf+" "+dictPartial).trim();
+  if(!heard){$("sp-heard").textContent="沒有聽到聲音，再試一次";return}
+  const target=sp.cur.en, tw=norm(target), hw=norm(heard);
+  const pool=hw.slice(); let hit=0;
+  const marks=tw.map(w=>{const j=pool.indexOf(w); if(j>=0){pool.splice(j,1);hit++;return true}return false});
+  const score=hit/tw.length;
+  const shown=tw.map((w,i)=>`<span class="${marks[i]?"w-ok":"w-miss"}">${esc(w)}</span>`).join(" ");
+  $("sp-en").hidden=false;
+  $("sp-result").innerHTML=`<div class="en" style="font-size:1.15rem">${shown}</div>
+    <div class="small" style="margin-top:6px">${score>=.99?"完全正確！":score>=.75?"很接近了，紅色的字再注意一下":"再聽一次，跟著唸看看"}</div>`;
+  if(score>=.99 && state.progress.s[sp.cur.id]!=="known"){state.progress.s[sp.cur.id]="known";saveProgress();renderAll()}
+  else if(score<.75){state.progress.s[sp.cur.id]="again";saveProgress();renderAll()}
+}
+$("sp-mic").onclick=()=>startDict("speak");
+$("sp-show").onclick=()=>{$("sp-en").hidden=false;speak(sp.cur.en)};
+$("sp-play").onclick=()=>speak(sp.cur.en);
+$("sp-next").onclick=()=>{if(dictOwner)dict.stop().catch(()=>{});nextSpeak()};
+
+/* ---------- 測驗 ---------- */
+const quiz={mode:"zh2en",cur:null,right:0,total:0,answered:false};
+document.querySelectorAll("[data-qmode]").forEach(b=>b.onclick=()=>{
+  quiz.mode=b.dataset.qmode; document.querySelectorAll("[data-qmode]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  quiz.right=quiz.total=0; nextQuiz()});
+function nextQuiz(){
+  let pool=SENTS;
+  if(quiz.mode==="weak"){pool=SENTS.filter(s=>state.progress.s[s.id]==="again");
+    if(!pool.length){$("qz-q").textContent="目前沒有待加強的句子";$("qz-opts").innerHTML="";$("qz-next").hidden=true;$("qz-play").hidden=true;quiz.cur=null;return}}
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  const wrong=shuffle(SENTS.filter(s=>s.id!==q.id)).slice(0,3);
+  quiz.cur=q; quiz.answered=false;
+  const listen=quiz.mode==="listen";
+  $("qz-q").textContent=listen?"聽聽看，是哪個意思？":q.zh;
+  $("qz-play").hidden=!listen;
+  $("qz-opts").innerHTML=shuffle([q,...wrong]).map(o=>`<button data-ans="${o.id}" class="${listen?"":"en"}">${esc(listen?o.zh:o.en)}</button>`).join("");
+  $("qz-next").hidden=true;
+  $("qz-score").textContent=`答對 ${quiz.right} / ${quiz.total}`;
+  if(listen) speak(q.en);
+}
+$("qz-play").onclick=()=>quiz.cur&&speak(quiz.cur.en);
+$("qz-opts").onclick=e=>{
+  const b=e.target.closest("[data-ans]"); if(!b||quiz.answered)return; quiz.answered=true; quiz.total++;
+  const ok=b.dataset.ans===quiz.cur.id; if(ok)quiz.right++;
+  [...$("qz-opts").children].forEach(x=>{if(x.dataset.ans===quiz.cur.id)x.classList.add("right")});
+  if(!ok){b.classList.add("wrong"); state.progress.s[quiz.cur.id]="again"; saveProgress(); renderStats()}
+  $("qz-score").textContent=`答對 ${quiz.right} / ${quiz.total}`;
+  $("qz-next").hidden=false; speak(quiz.cur.en);
+};
+$("qz-next").onclick=nextQuiz;
+
+/* ---------- 生字 ---------- */
+let wmode="cards"; const fc={order:[],i:0,flip:false}; const spl={cur:null,right:0,total:0};
+document.querySelectorAll("[data-wmode]").forEach(b=>b.onclick=()=>{wmode=b.dataset.wmode;
+  document.querySelectorAll("[data-wmode]").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderWords()});
+function wordOrder(){ // 先練沒記住的、使用者自己加的
+  const ws=allWords(); const p=state.progress.w;
+  return shuffle(ws.filter(w=>p[w.id]!=="known")).concat(shuffle(ws.filter(w=>p[w.id]==="known")));
+}
+function renderWords(){
+  $("w-cards").hidden=wmode!=="cards"; $("w-spell").hidden=wmode!=="spell"; $("w-list").hidden=wmode!=="list";
+  if(wmode==="cards"){ if(!fc.order.length) fc.order=wordOrder(); showCard() }
+  if(wmode==="spell"&&!spl.cur) nextSpell();
+  if(wmode==="list") renderWordList();
+}
+function showCard(){
+  const n=fc.order.length; if(!n)return; fc.i=(fc.i+n)%n; const w=fc.order[fc.i]; fc.flip=false;
+  const m=state.progress.w[w.id];
+  $("fc-pos").textContent=`${fc.i+1} / ${n}${w.base?"":" · 我加的"}${m==="known"?" · 已記住":m==="again"?" · 再練":""}`;
+  $("fc-front").textContent=w.word; $("fc-zh").textContent=`${w.pos?w.pos+" ":""}${w.zh}`;
+  $("fc-ex").textContent=w.example?(w.example+(w.exampleZh?"\n"+w.exampleZh:"")):"";
+  $("fc-ex").hidden=!w.example; $("fc-back").hidden=true; $("fc-hint").hidden=false;
+}
+function flip(){fc.flip=!fc.flip;$("fc-back").hidden=!fc.flip;$("fc-hint").hidden=fc.flip;if(fc.flip)speak(fc.order[fc.i].word)}
+$("fc").onclick=flip; $("fc").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+$("fc-prev").onclick=()=>{fc.i--;showCard()};
+$("fc-play").onclick=()=>speak(fc.order[fc.i].word);
+$("fc-again").onclick=()=>{markW(fc.order[fc.i].id,"again");fc.i++;showCard()};
+$("fc-known").onclick=()=>{markW(fc.order[fc.i].id,"known");fc.i++;showCard()};
+function nextSpell(){
+  const ws=wordOrder(); spl.cur=ws[Math.floor(Math.random()*Math.min(ws.length,15))];
+  const w=spl.cur.word;
+  $("spl-zh").textContent=`${spl.cur.pos?spl.cur.pos+" ":""}${spl.cur.zh}`;
+  $("spl-hint").textContent="提示："+w.split(" ").map(p=>p[0]+"_".repeat(p.length-1)).join(" ")+`（${w.replace(/ /g,"").length} 個字母）`;
+  $("spl-input").value=""; $("spl-result").innerHTML="";
+  $("spl-score").textContent=`拼對 ${spl.right} / ${spl.total}`;
+}
+function checkSpell(){
+  const v=$("spl-input").value.trim().toLowerCase().replace(/\s+/g," "); if(!v)return;
+  const ans=spl.cur.word.toLowerCase(); spl.total++;
+  if(v===ans){spl.right++;$("spl-result").innerHTML=`<span class="w-ok">正確！</span> ${spl.cur.example?esc(spl.cur.example):""}`;markW(spl.cur.id,"known")}
+  else{$("spl-result").innerHTML=`<span class="w-miss">${esc(v)}</span> → 正確是 <span class="w-ok">${esc(spl.cur.word)}</span>`;markW(spl.cur.id,"again")}
+  $("spl-score").textContent=`拼對 ${spl.right} / ${spl.total}`; speak(spl.cur.word);
+}
+$("spl-check").onclick=checkSpell;
+$("spl-input").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();checkSpell()}};
+$("spl-play").onclick=()=>spl.cur&&speak(spl.cur.word);
+$("spl-next").onclick=nextSpell;
+function renderWordList(){
+  const ws=allWords().slice().reverse(); // 自己加的排前面
+  $("word-list").innerHTML=ws.map(w=>{const m=state.progress.w[w.id];return `<li>
+    <button class="icon-btn" data-wsay="${esc(w.id)}" aria-label="播放">${ICON_PLAY}</button>
+    <div class="txt"><div class="en">${esc(w.word)} <span class="small muted">${esc(w.pos||"")}</span></div>
+      <div class="small muted">${esc(w.zh)}${w.example?" · "+esc(w.example):""}</div></div>
+    ${m?`<span class="pill ${m}">${m==="known"?"已記住":"再練"}</span>`:""}
+    ${w.base?"":`<button class="pill" data-wdel="${esc(w.id)}">刪除</button>`}</li>`}).join("");
+}
+$("word-list").onclick=e=>{
+  const s=e.target.closest("[data-wsay]"); if(s){const w=allWords().find(x=>x.id===s.dataset.wsay);w&&speak(w.word);return}
+  const d=e.target.closest("[data-wdel]");
+  if(d){ if(d.dataset.confirm){deleteWord(d.dataset.wdel)} else {d.dataset.confirm="1";d.textContent="確定刪除？"} }
+};
+
+/* ---------- Claude：問問題・加字・教練 ---------- */
+function needSample(el){ if(sample) return true;
+  el.hidden=false; el.textContent="這個功能需要在 claude.ai 登入後使用，並允許此頁面向 Claude 提問。"; return false }
+function sampleErr(e){ return e&&e.code==="rate_limited"?"問太快了，等一下再試。":e&&e.code==="not_granted"?"你沒有允許這個頁面向 Claude 提問，可以在頁面的權限選單重新開啟。":"暫時沒有回應，請再試一次。" }
+function progressSummary(){
+  const known=SENTS.filter(s=>state.progress.s[s.id]==="known").map(s=>s.en);
+  const again=SENTS.filter(s=>state.progress.s[s.id]==="again").map(s=>s.en);
+  const myWords=state.words.map(w=>w.word);
+  const weakWords=allWords().filter(w=>state.progress.w[w.id]==="again").map(w=>w.word);
+  return `已會句子(${known.length}/${SENTS.length}): ${known.join(" | ")||"無"}\n待加強句子: ${again.join(" | ")||"無"}\n自己加的生字: ${myWords.join(", ")||"無"}\n待加強生字: ${weakWords.join(", ")||"無"}`;
+}
+$("ask-go").onclick=async()=>{
+  const out=$("ask-a"); const q=$("ask-q").value.trim(); if(!q) return;
+  if(!needSample(out)) return;
+  out.hidden=false; out.innerHTML='<span class="spin"></span> 思考中…'; $("ask-go").disabled=true;
+  const prompt=`你是一位親切的英文老師，學生是說繁體中文的成人，正在練習日常生活英語口說。請用繁體中文回答，英文例句保留英文並附中文翻譯。回答精簡實用，最多 200 字，不要用 Markdown 符號（不要 # 或 **）。\n\n學生的問題：${q}`;
+  try{ const r=await sample(prompt,{cache:false,onText:({text})=>{out.textContent=text}}); out.textContent=r.text; }
+  catch(e){ out.textContent=sampleErr(e) }
+  $("ask-go").disabled=false;
+};
+$("add-go").onclick=async()=>{
+  const box=$("add-preview"); const w=$("add-w").value.trim(); if(!w) return;
+  if(allWords().some(x=>x.word.toLowerCase()===w.toLowerCase())){box.textContent=`「${w}」已經在生字表裡了。`;return}
+  if(!sample){ // 沒有 Claude 時，仍可手動加入
+    await saveWord({id:"w_"+Date.now(),word:w,zh:"（未填）",pos:"",example:"",exampleZh:"",added:Date.now()});
+    box.textContent=`已加入「${w}」。（無法連到 Claude，中文意思請之後在教練或問問題查）`; $("add-w").value=""; return }
+  box.innerHTML='<span class="spin"></span> 查詢中…'; $("add-go").disabled=true;
+  try{
+    const r=await sample.json(`為說繁體中文的英文學習者整理這個英文單字或片語：「${w}」。只回傳 JSON 物件，欄位：word（正確拼法，小寫，片語保留空格）、zh（最常用的繁體中文意思，簡短）、pos（n. / v. / adj. / adv. / phr. 其中之一）、example（一句日常口語短例句，10 字以內）、exampleZh（例句的繁體中文翻譯）。如果拼錯了，word 請給正確拼法。`);
+    if(!r||!r.word) throw {};
+    const item={id:"w_"+Date.now(),word:String(r.word).slice(0,60),zh:String(r.zh||"").slice(0,80),pos:String(r.pos||"").slice(0,8),
+      example:String(r.example||"").slice(0,160),exampleZh:String(r.exampleZh||"").slice(0,160),added:Date.now()};
+    await saveWord(item); fc.order=[];
+    box.innerHTML=`已加入：<b class="en">${esc(item.word)}</b> ${esc(item.pos)} ${esc(item.zh)}<br><span class="muted">${esc(item.example)} ${esc(item.exampleZh)}</span>`;
+    $("add-w").value="";
+  }catch(e){ box.textContent=e&&e.code?sampleErr(e):"查不到這個字，確認拼字後再試一次。" }
+  $("add-go").disabled=false;
+};
+$("add-w").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("add-go").click()}};
+
+/* 教練 */
+let chat=lsGet("pe.chat")||[]; let coachBusy=false;
+function coachIntro(){return [{role:"assistant",content:"嗨 Penny！我是你的英文口說教練。\n你可以直接跟我用英文聊天，我會幫你改句子；也可以點上面的按鈕，讓我排今天的練習、跟你做情境對話，或考考你。\n\nReady? Let's get started!"}]}
+if(!chat.length) chat=coachIntro();
+function renderChat(){
+  $("chat").innerHTML=chat.map((m,i)=>`<div class="msg ${m.role==="user"?"me":"coach"}">${esc(m.content)}${m.role==="assistant"&&/[A-Za-z]{3,}/.test(m.content)?`<div class="say"><button class="pill" data-csay="${i}">▶ 唸英文</button></div>`:""}</div>`).join("");
+  $("chat").scrollTop=$("chat").scrollHeight;
+}
+const englishOnly=t=>(t.match(/[A-Za-z][A-Za-z0-9 ,.'’?!\-]{4,}[.?!]?/g)||[]).map(s=>s.trim()).filter(s=>s.split(" ").length>=2).join(" ");
+$("chat").onclick=e=>{const b=e.target.closest("[data-csay]"); if(b){const t=englishOnly(chat[+b.dataset.csay].content); t&&speak(t)}};
+async function sendCoach(text){
+  text=(text||"").trim(); if(!text||coachBusy) return;
+  if(!sample){chat.push({role:"user",content:text},{role:"assistant",content:"教練需要在 claude.ai 登入後使用，並允許此頁面向 Claude 提問。"});renderChat();return}
+  if(dictOwner) dict.stop().catch(()=>{});
+  coachBusy=true; $("coach-send").disabled=true; $("coach-in").value="";
+  chat.push({role:"user",content:text}); chat.push({role:"assistant",content:"…"}); renderChat();
+  const brief=`【教練設定，學生看不到】你是 Penny 的英文口說教練，溫暖、有耐心、會鼓勵人，但會直接指出錯誤。學生母語是繁體中文，程度約初中級，目標是日常生活口說。規則：用繁體中文說明，練習用的英文句子要簡短自然；學生用英文回答時，先用一句話稱讚，再指出錯誤並給更自然的說法；一次只問一個問題，等學生回答；回覆最多 120 字；不要用 Markdown 符號（不要 # 或 **）。\n課程句子（${SENTS.length} 句）：${SENTS.map(s=>s.en).join(" | ")}\n學生目前進度：\n${progressSummary()}`;
+  const hist=chat.slice(0,-1).slice(-16);
+  const msgs=[{role:"user",content:brief},{role:"assistant",content:"好的，我會照這些設定當 Penny 的教練。"}];
+  hist.forEach(m=>{const last=msgs[msgs.length-1]; if(last.role===m.role) last.content+="\n"+m.content; else msgs.push({role:m.role,content:m.content})});
+  if(msgs[msgs.length-1].role!=="user") msgs.push({role:"user",content:text});
+  const slot=chat[chat.length-1];
+  try{
+    const r=await sample(msgs,{cache:false,onText:({text:t})=>{slot.content=t;const el=$("chat").lastElementChild; if(el) el.firstChild.textContent=t; $("chat").scrollTop=$("chat").scrollHeight}});
+    slot.content=r.text||"（沒有回應）";
+    renderChat();
+    if($("coach-voice").checked){const en=englishOnly(slot.content); if(en) speak(en)}
+  }catch(e){ slot.content=sampleErr(e); renderChat() }
+  chat=chat.slice(-40); lsSet("pe.chat",chat);
+  coachBusy=false; $("coach-send").disabled=false;
+}
+$("coach-send").onclick=()=>sendCoach($("coach-in").value);
+$("coach-in").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendCoach($("coach-in").value)}};
+$("coach-quick").onclick=e=>{const b=e.target.closest("[data-cq]"); if(b) sendCoach(b.dataset.cq)};
+$("coach-mic").onclick=()=>startDict("coach");
+$("coach-clear").onclick=()=>{chat=coachIntro();lsSet("pe.chat",chat);renderChat()};
+
+/* ---------- 總覽 ---------- */
+function renderStats(){
+  const vals=Object.values(state.progress.s);
+  const k=vals.filter(v=>v==="known").length, a=vals.filter(v=>v==="again").length;
+  $("st-known").textContent=k; $("st-again").textContent=a; $("st-words").textContent=allWords().length;
+  $("meter").style.width=(k/SENTS.length*100)+"%";
+}
+function renderAll(){renderStats();renderBrowse();if(!$("p-words").hidden&&wmode==="list")renderWordList()}
+
+["browse","shadow","speak"].forEach(renderChips);
+renderAll(); renderChat();
+showTab(location.hash.slice(1)||"browse");
+
+/* 能力（Claude 頁面才有） */
+(async()=>{
+  if(!window.claude||!claude.use){ setupDictation(); note("目前用瀏覽器暫存進度。教練與問問題需要在 claude.ai 開啟。"); return }
+  initDb();
+  const [t,d,s]=await Promise.all([claude.use("tts"),claude.use("dictation"),claude.use("sample")]);
+  tts=t; dict=d; sample=s; setupDictation();
+})();
+setupDictation();
+</script>
