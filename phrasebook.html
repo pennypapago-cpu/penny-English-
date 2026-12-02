@@ -44,7 +44,7 @@ nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);bord
 
 .panel{display:flex;flex-direction:column;gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 11px;font-size:.88rem}
 .chip[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
@@ -144,7 +144,11 @@ textarea{resize:vertical;min-height:70px}
       <div class="small muted" id="sh-pos">按「開始」，每句唸三遍，跟著說</div>
       <div class="big" id="sh-en">Ready?</div>
       <div class="zh" id="sh-zh">像原本的影片一樣，一句三次</div>
-      <div class="pips" id="sh-pips"><i></i><i></i><i></i></div>
+      <div class="row" style="justify-content:center;gap:14px">
+        <button class="btn ghost" id="sh-prev" aria-label="上一句">‹ 上一句</button>
+        <div class="pips" id="sh-pips"><i></i><i></i><i></i></div>
+        <button class="btn ghost" id="sh-next" aria-label="下一句">下一句 ›</button>
+      </div>
       <div class="row" style="justify-content:center">
         <button class="btn" id="sh-start">開始</button>
         <button class="btn ghost" id="sh-stop" disabled>停止</button>
@@ -580,7 +584,7 @@ function renderChips(where){
   box.innerHTML=[{id:"all",name:"全部"}].concat(SCENES).map(s=>
     `<button class="chip" data-scene="${s.id}" aria-pressed="${sceneSel[where]===s.id}">${esc(s.name)}</button>`).join("");
   box.onclick=e=>{const b=e.target.closest("[data-scene]");if(!b)return;sceneSel[where]=b.dataset.scene;renderChips(where);
-    if(where==="browse")renderBrowse(); if(where==="shadow")stopShadow(); if(where==="speak"){sp.cur=null;nextSpeak()}};
+    if(where==="browse")renderBrowse(); if(where==="shadow"){stopShadow();sh.i=0;showSh()} if(where==="speak"){sp.cur=null;nextSpeak()}};
 }
 const inScene=w=>SENTS.filter(s=>sceneSel[w]==="all"||s.scene===sceneSel[w]);
 
@@ -603,14 +607,27 @@ $("browse-list").onclick=e=>{
 $("filter-browse").onchange=renderBrowse;
 
 /* ---------- 跟讀 ---------- */
-let shRun=0;
+let shRun=0; const sh={i:0};
 function stopShadow(){shRun++;stopSpeak();$("sh-start").disabled=false;$("sh-stop").disabled=true}
+function showSh(){
+  const list=inScene("shadow"); sh.i=Math.max(0,Math.min(sh.i,list.length-1)); const s=list[sh.i];
+  $("sh-pos").textContent=`${sh.i+1} / ${list.length}`;
+  $("sh-en").textContent=$("sh-hide").checked?"…":s.en; $("sh-zh").textContent=s.zh;
+  [...$("sh-pips").children].forEach(p=>p.classList.remove("on"));
+  $("sh-prev").disabled=sh.i===0; $("sh-next").disabled=sh.i>=list.length-1;
+}
+function stepSh(d){const running=!$("sh-stop").disabled; stopShadow(); sh.i+=d; showSh(); if(running) $("sh-start").click()}
+$("sh-prev").onclick=()=>stepSh(-1);
+$("sh-next").onclick=()=>stepSh(1);
+$("sh-hide").onchange=()=>{if($("sh-stop").disabled)showSh()};
 $("sh-stop").onclick=stopShadow;
 $("sh-start").onclick=async()=>{
   const run=++shRun; $("sh-start").disabled=true; $("sh-stop").disabled=false;
   const list=inScene("shadow"); const rate=parseFloat($("sh-rate").value);
-  for(let i=0;i<list.length;i++){
+  if(sh.i>=list.length) sh.i=0;
+  for(let i=sh.i;i<list.length;i++){
     const s=list[i]; if(run!==shRun) return;
+    sh.i=i; $("sh-prev").disabled=i===0; $("sh-next").disabled=i>=list.length-1;
     $("sh-pos").textContent=`${i+1} / ${list.length}`;
     $("sh-zh").textContent=s.zh;
     const hide=$("sh-hide").checked;
@@ -623,7 +640,7 @@ $("sh-start").onclick=async()=>{
       await sleep(Math.max(1400,dur*1.2)/rate); // 留時間跟著說
     }
   }
-  if(run===shRun){$("sh-en").textContent="Nice work!";$("sh-zh").textContent="這一組跟讀完了";stopShadow()}
+  if(run===shRun){$("sh-en").textContent="Nice work!";$("sh-zh").textContent="這一組跟讀完了，按「開始」再從頭來";sh.i=0;stopShadow()}
 };
 
 /* ---------- 口說 ---------- */
@@ -841,6 +858,7 @@ function renderStats(){
 function renderAll(){renderStats();renderBrowse();if(!$("p-words").hidden&&wmode==="list")renderWordList()}
 
 ["browse","shadow","speak"].forEach(renderChips);
+showSh();
 renderAll(); renderChat();
 showTab(location.hash.slice(1)||"browse");
 
